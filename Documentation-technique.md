@@ -483,15 +483,23 @@ Les valeurs dans les exemples CI sont des valeurs de test destinées aux workflo
 Pour toute contribution automatisée :
 
 1. partir de `origin/develop` ;
-2. ne jamais modifier directement `develop` ou `main` ;
-3. créer une branche par issue contenant le numéro d’issue ;
-4. ouvrir une PR vers `develop` ;
-5. lier explicitement la PR avec `Issue: #XX` et `Closes #XX` ;
-6. exécuter les vérifications via Docker/Makefile ;
-7. ne pas installer PHP, Composer ou Node directement sur l’hôte ;
-8. ne jamais merger automatiquement ;
-9. documenter dans la PR les commandes réellement exécutées et leurs résultats ;
-10. signaler clairement tout blocage Docker, CI ou manque de spécification.
+2. ne jamais commiter directement sur `main` ;
+3. ne jamais commiter directement sur `develop` ;
+4. créer une branche dédiée par issue ;
+5. ouvrir une PR vers `develop` ;
+6. lier explicitement la PR à l’issue avec `Issue: #XX` et `Closes #XX` lorsque la PR la clôture ;
+7. exécuter les vérifications via Docker/Makefile ;
+8. ne pas installer PHP, Composer ou Node directement sur l’hôte ;
+9. ne jamais merger automatiquement ;
+10. documenter dans la PR les commandes réellement exécutées et leurs résultats ;
+11. signaler clairement tout blocage Docker, CI ou manque de spécification.
+
+### Politique de branches et de merge
+
+`main` est réservée à la branche stable/production. Aucun commit direct n’y est autorisé.
+`develop` est la branche d’intégration. Toute modification part d’une branche dédiée créée
+depuis `develop`, puis revient dans `develop` par pull request. La PR doit être reliée à
+une issue GitHub, passer les contrôles CI et recevoir la validation humaine avant le merge.
 
 ## Ajout d’une fonctionnalité
 

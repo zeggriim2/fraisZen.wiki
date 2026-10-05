@@ -14,8 +14,13 @@ Ce document décrit le workflow cible pour faire travailler des agents Hermes su
 
 ## Principes non négociables
 
+- Aucun commit direct ne doit être effectué sur `main`.
+- Le travail part toujours de `develop`, dans une branche dédiée.
+- Toute évolution passe par une pull request vers `develop`.
+- Chaque pull request doit être liée à une issue GitHub et indiquer explicitement cette relation.
+- La PR doit être relue et validée avant d’être mergée.
+- `main` reste la branche stable et de production.
 - `develop` est la branche d’intégration.
-- `main` reste la branche stable/production.
 - Aucun agent ne push directement sur `develop` ou `main`.
 - Aucun agent ne merge une PR.
 - Une issue traitée par l’IA = une branche = une PR.
